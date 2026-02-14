@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title>Smash 2.0 To Do List</title>
+{% endblock %}
+
+{% block content %}
+<div class="content">
+    {% if tasks | length < 1%} <h3>There are not Tasks create one</h3> {% else %}
+        <h1>Test Smash 2.0</h1>
+        <table>
+            <tr>
+                <th>Task</th>
+                <th>Added</th>
+                <th>Actions</th>
+            </tr>
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.content }}</td>
+                <td>{{ task.created_at }}</td>
+                <td>
+                    <a href="/delete/{{ task.id }}">Delete</a>
+                    <br>
+                    <a href="/update/{{ task.id }}">Update</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+        <form action="/" method="POST">
+            <input type="text" name="content" placeholder="Add a new task" id="content">
+            <button type="submit" id="add-button">Add</button>
+        </form>
+</div>
+{% endblock %}
